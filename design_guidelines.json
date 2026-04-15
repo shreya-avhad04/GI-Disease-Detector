@@ -1,0 +1,96 @@
+{
+  "project_context": {
+    "domain": "Medical AI Diagnostics",
+    "theme": "LIGHT",
+    "archetype": "1 (Organic & Earthy)",
+    "rationale": "Medical professionals require trustworthy, calm, and grounded interfaces. Dark mode feels too clinical or 'fintech-bro'. A light theme with bone-white bases and sage green accents establishes authority without inducing anxiety. It aligns with Archetype 1: Organic & Earthy."
+  },
+  "typography": {
+    "fonts": {
+      "headings": "Manrope",
+      "body": "IBM Plex Sans"
+    },
+    "installation_instructions": "Add Google Fonts link to index.html or import in CSS for 'Manrope' (weights 300, 400, 600, 800) and 'IBM Plex Sans' (weights 400, 500, 600).",
+    "hierarchy": {
+      "h1": "text-4xl sm:text-5xl lg:text-6xl tracking-tight font-extrabold text-foreground",
+      "h2": "text-2xl sm:text-3xl lg:text-4xl tracking-tight font-semibold",
+      "h3": "text-xl sm:text-2xl font-medium",
+      "body": "text-base leading-relaxed text-muted-foreground",
+      "labels": "text-xs uppercase tracking-[0.2em] font-semibold text-muted-foreground"
+    }
+  },
+  "color_palette": {
+    "strategy": "Warm sand, stone grey, bone-white bases with deep forest green (sage) primary actions and soft terracotta for destructive actions.",
+    "tailwind_variables": {
+      "background": "60 14% 96%",
+      "foreground": "120 4% 11%",
+      "card": "0 0% 100%",
+      "card-foreground": "120 4% 11%",
+      "popover": "0 0% 100%",
+      "popover-foreground": "120 4% 11%",
+      "primary": "134 17% 29%",
+      "primary-foreground": "60 14% 97%",
+      "secondary": "60 5% 90%",
+      "secondary-foreground": "120 4% 11%",
+      "muted": "72 8% 90%",
+      "muted-foreground": "120 2% 40%",
+      "accent": "205 28% 40%",
+      "accent-foreground": "60 14% 97%",
+      "destructive": "10 43% 42%",
+      "destructive-foreground": "0 0% 100%",
+      "border": "72 8% 85%",
+      "input": "72 8% 85%",
+      "ring": "134 17% 29%",
+      "radius": "0.5rem"
+    },
+    "hex_reference": {
+      "background": "#F7F7F4",
+      "primary": "#3E5743",
+      "text": "#1A1C1A",
+      "accent": "#4A6B82",
+      "destructive": "#994C3D"
+    }
+  },
+  "layout_and_spacing": {
+    "spacing_scale": "Use generous padding: p-6, p-8, p-12. Containers must have at least p-6 to avoid text collision with borders.",
+    "grid_system": "MODE B: THE CONTROL ROOM GRID. grid-cols-1 md:grid-cols-3 lg:grid-cols-4 with gap-6. Dashboard density requires full space utilization.",
+    "surfaces": "Solid Backgrounds (No glassmorphism for medical apps to prevent visual refraction of data). Cards should have flat backgrounds (bg-card), 1px border (border-border), and subtle ambient shadow (shadow-sm). Max border-radius: 8px (rounded-md)."
+  },
+  "component_rules": {
+    "buttons": "Primary buttons: bg-primary text-primary-foreground rounded-md px-6 py-2 transition-transform hover:-translate-y-[1px] hover:shadow-md. Secondary: bg-secondary text-secondary-foreground hover:bg-secondary/80.",
+    "inputs": "Use Shadcn Input/Select. bg-white border border-border focus:ring-2 focus:ring-primary/20 focus:border-primary. Left-aligned text.",
+    "cards": "Cardless aesthetic where possible, or extremely subtle cards. bg-white border border-border rounded-md shadow-sm. Padding p-6 or p-8.",
+    "image_uploader": "Large drag-and-drop zone. bg-background border-2 border-dashed border-border hover:border-primary transition-colors rounded-lg p-12 flex flex-col items-center justify-center. Ensure the upload zone is distinct.",
+    "data_display": "Use badges (rounded-full px-3 py-1 text-xs font-medium) for the 7 disease categories. Use a solid neutral color for normal/benign, and Terracotta/Accent colors for actionable classifications (e.g. esophagitis, polyps).",
+    "navigation": "Top sticky navbar (z-50) with solid background (bg-background) and hard bottom border (border-b). DO NOT USE TRANSPARENT NAV over content."
+  },
+  "motion_and_interactions": {
+    "hover_states": "All interactive elements must have hover states. Buttons lift (-translate-y-[1px]) and deepen in color. Hover state color must be explicitly defined.",
+    "transitions": "Use specific transitions: transition-transform duration-200 ease-out, transition-colors duration-200 ease-out.",
+    "loading": "Use skeletal loaders for AI classification wait times, not just a simple spinner. Show progression as GI tract image is analyzed."
+  },
+  "icons_and_assets": {
+    "library": "@phosphor-icons/react",
+    "installation_command": "yarn add @phosphor-icons/react",
+    "usage": "Use Phosphor icons with 'weight=\"duotone\"' for larger illustrative icons, 'weight=\"regular\"' for UI actions."
+  },
+  "media": {
+    "rules": "Never use placeholder images. Use provided Unsplash/Pexels URLs. Apply subtle contrast overlays if text sits on images (max bg-black/40).",
+    "images": [
+      {
+        "category": "hero_or_empty_state",
+        "url": "https://images.unsplash.com/photo-1666886573256-ff093806ec6b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1MDV8MHwxfHNlYXJjaHwyfHxkb2N0b3IlMjByZXZpZXdpbmclMjB0YWJsZXR8ZW58MHx8fHwxNzc2MjE4MDY4fDA&ixlib=rb-4.1.0&q=85",
+        "description": "Doctor reviewing tablet - ideal for dashboard empty states, landing view, or welcome screens."
+      },
+      {
+        "category": "abstract_data_background",
+        "url": "https://images.pexels.com/photos/17483870/pexels-photo-17483870.png?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Abstract neural network and data flow - useful for AI classification processing state or header accent."
+      }
+    ]
+  },
+  "accessibility_and_testing": {
+    "contrast": "Ensure minimum 4.5:1 for normal text. Use APCA contrast logic.",
+    "testing_attributes": "All interactive and key informational elements MUST include a data-testid attribute. Use kebab-case, role-based (e.g., data-testid='upload-image-button', data-testid='classification-result-card', data-testid='disease-category-badge')."
+  }
+}
