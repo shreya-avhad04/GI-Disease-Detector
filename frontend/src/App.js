@@ -61,12 +61,16 @@ function App() {
 
   const handleDragOver = useCallback((e) => {
     e.preventDefault();
+    e.stopPropagation();
     setIsDragging(true);
   }, []);
 
   const handleDragLeave = useCallback((e) => {
     e.preventDefault();
-    setIsDragging(false);
+    e.stopPropagation();
+    if (e.currentTarget === e.target) {
+      setIsDragging(false);
+    }
   }, []);
 
   const handleClassify = async () => {
